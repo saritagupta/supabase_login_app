@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sign In — Supabase Local Auth{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Sign In / Register</h1>
+  <form method="post" action="{{ url_for('login') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email" />
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" />
+    </div>
+    <div class="actions">
+      <button type="submit" name="action" value="login">Log In</button>
+      <button type="submit" name="action" value="signup">Create Account</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Supabase Local Auth{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{% if section == 'manager' %}Manager Area{% elif section == 'admin' %}Admin Area{% else %}{{ role|title }} Dashboard{% endif %}</h1>
+
+  {% if section == 'manager' %}
+    <p>Manager tools: review team requests and oversee employee activities.</p>
+  {% elif section == 'admin' %}
+    <p>Admin tools: manage users, roles, and application settings.</p>
+  {% else %}
+    <p><strong>Email:</strong> {{ email }}</p>
+    <p><strong>User ID:</strong> <code>{{ user_id }}</code></p>
+    <p><strong>Role:</strong> {{ role|title }}</p>
+
+    {% if role == 'employee' %}
+      <p>Employee access: view assignments and submit requests.</p>
+    {% elif role == 'manager' %}
+      <p>Manager access: employee tools plus team management.</p>
+    {% elif role == 'admin' %}
+      <p>Administrator access: full application management.</p>
+    {% endif %}
+  {% endif %}
+
+  <nav class="actions">
+    <a href="{{ url_for('dashboard') }}"><button type="button">Dashboard</button></a>
+    {% if role in ['manager', 'admin'] %}
+      <a href="{{ url_for('manager') }}"><button type="button">Manager Area</button></a>
+    {% endif %}
+    {% if role == 'admin' %}
+      <a href="{{ url_for('admin') }}"><button type="button">Admin Area</button></a>
+    {% endif %}
+  </nav>
+
+  <form method="post" action="{{ url_for('logout') }}" style="margin-top: 1rem">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <button type="submit">Log Out</button>
+  </form>
+</div>
+{% endblock %}
